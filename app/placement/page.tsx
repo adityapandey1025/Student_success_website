@@ -10,6 +10,7 @@ import { Progress } from "@/components/ui/progress"
 import { mockAuth } from "@/lib/auth"
 import { mockStudents, mockCompanies } from "@/lib/mock-data"
 import { Award, TrendingUp, Target, Star, Building2, Users, Briefcase } from "lucide-react"
+import { DropoutRiskCard } from "@/components/dashboard/dropout-risk-card"
 
 export default function PlacementPage() {
   const [user, setUser] = useState<any>(null)
@@ -203,6 +204,9 @@ export default function PlacementPage() {
             </CardContent>
           </Card>
         </div>
+
+        {/* Dropout Risk (ML Prediction) */}
+        <DropoutRiskCard student={student} />
 
         {/* Skills Assessment */}
         <Card className="rounded-2xl shadow-sm">

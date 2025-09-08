@@ -2,6 +2,7 @@
 
 import type { Student, Company, Notification } from "@/lib/mock-data"
 import { StatusCard } from "./status-card"
+import { DropoutRiskCard } from "./dropout-risk-card"
 import { PlacementFitCard } from "./placement-fit-card"
 import { TipsSection } from "./tips-section"
 import { NoticesSection } from "./notices-section"
@@ -168,6 +169,7 @@ export function StudentDashboard({ student, companies, notifications }: StudentD
         {/* Right Column */}
         <div className="space-y-6">
           <PlacementFitCard student={student} companies={companies} />
+          <DropoutRiskCard student={student} />
         </div>
       </div>
     </div>
