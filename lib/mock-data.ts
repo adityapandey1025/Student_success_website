@@ -353,29 +353,39 @@ export const mockNotifications: Notification[] = [
 ]
 
 // Helper functions
-export const getStatusColor = (type: "attendance" | "fees" | "assignment", value: number | string) => {
+export const getStatusColor = (
+  type: "attendance" | "fees" | "assignment" | "cgpa",
+  value: number | string
+) => {
   if (type === "attendance") {
     const attendance = value as number
-    if (attendance >= 85) return "status-green"
-    if (attendance >= 70) return "status-yellow"
-    return "status-red"
+    if (attendance >= 85) return "green"
+    if (attendance >= 70) return "yellow"
+    return "red"
   }
 
   if (type === "fees") {
     const status = value as string
-    if (status === "paid") return "status-green"
-    if (status === "partial") return "status-yellow"
-    return "status-red"
+    if (status === "paid") return "green"
+    if (status === "partial") return "yellow"
+    return "red"
   }
 
   if (type === "assignment") {
     const score = value as number
-    if (score >= 80) return "status-green"
-    if (score >= 60) return "status-yellow"
-    return "status-red"
+    if (score >= 80) return "green"
+    if (score >= 60) return "yellow"
+    return "red"
   }
 
-  return "status-red"
+  if (type === "cgpa") {
+    const cgpa = value as number
+    if (cgpa >= 8.0) return "green"
+    if (cgpa >= 7.0) return "yellow"
+    return "red"
+  }
+
+  return "red"
 }
 
 export const getPlacementFit = (student: Student, company: Company) => {

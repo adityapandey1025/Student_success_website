@@ -10,7 +10,7 @@ import { CGPATrendChart } from "../charts/cgpa-trend-chart"
 import { AssignmentPerformanceChart } from "../charts/assignment-performance-chart"
 import { getStatusColor } from "@/lib/mock-data"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Calendar, DollarSign, FileText, TrendingUp } from "lucide-react"
+import { Calendar, DollarSign, FileText, TrendingUp, GraduationCap } from "lucide-react"
 
 interface StudentDashboardProps {
   student: Student
@@ -56,6 +56,14 @@ export function StudentDashboard({ student, companies, notifications }: StudentD
           icon={Calendar}
           description="Current semester"
           tip={getAttendanceTip(student.attendance)}
+        />
+
+        <StatusCard
+          title="CGPA"
+          value={student.cgpa.toFixed(1)}
+          status={getStatusColor("cgpa", student.cgpa) as "green" | "yellow" | "red"}
+          icon={GraduationCap}
+          description="Cumulative GPA"
         />
 
         <StatusCard
